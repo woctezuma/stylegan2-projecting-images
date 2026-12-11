@@ -1,0 +1,22 @@
+# Core dependencies for the plain-Python projection script (project_images.py)
+# and the pre-processing shared with the Colab notebooks.
+numpy>=1.18
+Pillow>=8.0
+scipy>=1.5
+requests>=2.25
+imageio>=2.9
+scikit-image>=0.18
+matplotlib>=3.3
+dlib>=19.21
+
+# StyleGAN2 (original, TensorFlow 1.x) projection backend.
+# TF 1.x only supports Python <= 3.7; on Google Colab use `%tensorflow_version 1.x` instead.
+tensorflow==1.15.5; python_version <= "3.7"
+
+# Latent-vector editing notebook (stylegan2_editing_latent_vectors.ipynb)
+lpips>=0.1.4
+moviepy>=1.0.3
+imageio-ffmpeg>=0.4
+
+# Google Colab only (not needed for local runs):
+# Google-Colab-Transfer>=0.1.0
