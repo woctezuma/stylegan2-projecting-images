@@ -29,6 +29,20 @@ The following is about `W(1,*)`, which is the approach used in the original impl
 > While extending the latent space in this fashion finds a closer match to a given image, it also enables projecting arbitrary images that should have no latent representation.
 > Instead, we concentrate on finding latent codes in the original, unextended latent space, as these correspond to images that the generator could have produced.
 
+## Local usage (plain Python script)
+
+To run the projection outside of Google Colab, install the dependencies and use the plain Python script:
+
+```bash
+pip install -r requirements.txt
+git clone https://github.com/woctezuma/stylegan2.git  # branch: tiled-projector
+python project_images.py my_image.jpg -o results/projected \
+    --method align --stylegan2-dir stylegan2 \
+    --network stylegan2-ffhq-config-f.pkl --num-steps 1000
+```
+
+Use `--no-tiled` for the extended projection `W(18,*)`, and `--method crop` for center-cropping as sole pre-processing. Run `python project_images.py --help` for all options. A smoke test (syntax check, CLI, unit tests) runs in CI on every push and pull request.
+
 ## Data
 
 Data consists of:
