@@ -36,10 +36,17 @@ To run the projection outside of Google Colab, install the dependencies and use 
 ```bash
 pip install -r requirements.txt
 git clone https://github.com/woctezuma/stylegan2.git  # branch: tiled-projector
+git -C stylegan2 checkout 54ce30c  # tested revision of the fork
 python project_images.py my_image.jpg -o results/projected \
     --method align --stylegan2-dir stylegan2 \
     --network stylegan2-ffhq-config-f.pkl --num-steps 1000
 ```
+
+The fork is pinned to the tested revision `54ce30c` (branch `tiled-projector`); newer commits on that branch may behave differently.
+
+By default, `--network` downloads the pretrained FFHQ config-f model from [this URL](http://d36zk2xti64re0.cloudfront.net/stylegan2/networks/stylegan2-ffhq-config-f.pkl); pass a local `.pkl` path or another URL to override it.
+
+Projection is computationally heavy: a CUDA-capable GPU is strongly recommended, as CPU-only projection is much slower. The pre-processing step alone (`--method crop` or `--method align`) runs fine on CPU.
 
 Use `--no-tiled` for the extended projection `W(18,*)`, and `--method crop` for center-cropping as sole pre-processing. Run `python project_images.py --help` for all options. A smoke test (syntax check, CLI, unit tests) runs in CI on every push and pull request.
 
